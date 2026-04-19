@@ -32,7 +32,7 @@ func isSafe(board [9][9]int, row, col, num int) bool {
 	return true
 }
 
-// So this function tries to solve the puzzle by backtracking it. Meaning Try a number, if it fails undo it and try another. The function takes a pointer to 9x9 grid to get the actual row and column of the board
+// So this function tries to solve the puzzle by backtracking it. Meaning Try a number, if it fails undo it and try another. The function takes a pointer to 9x9 grid to get the actual row and column of the board y
 func solve(board *[9][9]int) bool {
 	// We create a nested loop statement that scans the entire board row by row and column by column to find an empty cell.
 	for row := 0; row < 9; row++ {

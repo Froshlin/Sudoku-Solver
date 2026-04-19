@@ -19,3 +19,24 @@ func IsSafe(board [9][9]int, row, col, num int) bool {
 	}
 	return true
 }
+
+func Solve(board *[9][9]int) bool {
+	for row := 0; row < 9; row++ {
+		for col := 0; col < 9; col++ {
+			if board[row][col] == 0 {
+				for num := 1; num <= 9; num++ {
+					if IsSafe(*board, row, col, num) {
+						board[row][col] = num
+
+						if Solve(board) {
+							return true
+						}
+						board[row][col] = 0
+					}
+				}
+				return false
+			}
+		}
+	}
+	return true
+}
